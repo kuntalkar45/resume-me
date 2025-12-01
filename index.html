@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuntal Kar - Developer Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-background: #000000;
+            --color-foreground: #ffffff;
+            --color-muted: rgba(255, 255, 255, 0.6);
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-accent: #e6ff00;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-foreground);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 30px;
+            }
+        }
+
+        /* Header Navigation */
+        .header-nav {
+            position: fixed;
+            top: 60px;
+            left: 30px;
+            z-index: 50;
+        }
+
+        .hamburger-btn {
+            position: relative;
+            z-index: 51;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 51px;
+            border-radius: 50%;
+            background-color: var(--color-accent);
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .hamburger-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .hamburger-icon {
+            position: relative;
+            width: 20px;
+            height: 20px;
+        }
+
+        .hamburger-icon span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 2px;
+            background-color: #000;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .hamburger-icon span:nth-child(1) {
+            top: 4px;
+        }
+
+        .hamburger-icon span:nth-child(2) {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .hamburger-icon span:nth-child(3) {
+            top: 14px;
+        }
+
+        .hamburger-btn.active .hamburger-icon span:nth-child(1) {
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .hamburger-btn.active .hamburger-icon span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.active .hamburger-icon span:nth-child(3) {
+            top: 50%;
+            transform: translateY(-50%) rotate(-45deg);
+        }
+
+        .desktop-nav {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .desktop-nav ul {
+            list-style: none;
+        }
+
+        .desktop-nav li {
+            height: 37px;
+            display: flex;
+            align-items: center;
+        }
+
+        .desktop-nav a {
+            font-size: 16px;
+            color: var(--color-foreground);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .desktop-nav a:hover,
+        .desktop-nav a.active {
+            color: var(--color-accent);
+        }
+
+        @media (min-width: 1024px) {
+            .desktop-nav {
+                display: block;
+            }
+        }
+
+        /* Mobile Navigation Panel */
+        .mobile-nav {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 40;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-nav.active {
+            transform: translateX(0);
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .mobile-nav li {
+            margin: 32px 0;
+        }
+
+        .mobile-nav a {
+            font-size: 32px;
+            font-weight: 500;
+            color: var(--color-foreground);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav a:hover,
+        .mobile-nav a.active {
+            color: var(--color-accent);
+        }
+
+        @media (min-width: 1024px) {
+            .mobile-nav {
+                display: none;
+            }
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 128px;
+        }
+
+        @media (min-width: 1024px) {
+            main {
+                padding-top: 160px;
+            }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding-bottom: 64px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-content {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+        }
+
+        .profile-column {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 13.5px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 1024px) {
+            .profile-column {
+                width: 25%;
+                margin-bottom: 0;
+            }
+        }
+
+        .profile-image {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--color-foreground);
+        }
+
+        @media (min-width: 768px) {
+            .profile-image {
+                width: 300px;
+                height: 300px;
+            }
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 32px;
+            list-style: none;
+        }
+
+        .social-links a {
+            font-size: 16.2px;
+            color: var(--color-foreground);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .social-links a:hover {
+            opacity: 0.7;
+        }
+
+        .intro-column {
+            width: 100%;
+            padding: 0 13.5px;
+            text-align: center;
+        }
+
+        @media (min-width: 1024px) {
+            .intro-column {
+                width: 75%;
+                text-align: left;
+            }
+        }
+
+        .greeting {
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-top: 15px;
+            min-height: 120px;
+        }
+
+        @media (min-width: 768px) {
+            .hero-title {
+                min-height: auto;
+            }
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 40px;
+            margin-left: 4px;
+            background-color: var(--color-foreground);
+            vertical-align: bottom;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .divider {
+            margin-top: 30px;
+            border: none;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .profile-info {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px 24px;
+            list-style: none;
+            justify-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .profile-info {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .profile-info {
+                grid-template-columns: repeat(3, 1fr);
+                justify-items: start;
+            }
+        }
+
+        .profile-info li {
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            color: var(--color-muted);
+        }
+
+        .profile-info svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 12px;
+            color: var(--color-foreground);
+        }
+
+        .profile-info a {
+            color: var(--color-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .profile-info a:hover {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .bio {
+            margin-top: 30px;
+            padding: 0 13.5px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--color-muted);
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h5 {
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .section-title-underline {
+            width: 60px;
+            height: 2px;
+            background-color: var(--color-foreground);
+            margin: 12px auto 0;
+        }
+
+        /* Technical Skills */
+        .skills-section {
+            padding: 64px 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 64px 32px;
+        }
+
+        @media (min-width: 640px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .skill-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: scale(1.02);
+        }
+
+        .skill-icon {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .skill-icon img {
+            max-height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .skill-name {
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            padding: 64px 0;
+        }
+
+        .swiper {
+            padding-bottom: 50px;
+        }
+
+        .project-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 32px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+
+        
+        
+        .swiper-pagination-bullet {
+            width: 8px;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .swiper-pagination-bullet-active {
+            background-color: var(--color-foreground);
+        }
+
+        /* Experience Section */
+        .experience-section {
+            padding: 80px 0;
+        }
+
+        .logo-carousel {
+            margin-top: 64px;
+            width: 100%;
+            overflow: hidden;
+            mask-image: linear-gradient(to right, transparent 0, black 128px, black calc(100% - 128px), transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0, black 128px, black calc(100% - 128px), transparent 100%);
+        }
+
+        .logo-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+
+        .logo-item {
+            flex-shrink: 0;
+            padding: 0 48px;
+        }
+
+        .logo-item img {
+            height: 48px;
+            width: auto;
+            max-width: none;
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .logo-item img:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+
+        @keyframes scroll {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-background);
+            padding: 40px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                flex-direction: row;
+            }
+        }
+
+        .copyright {
+            font-size: 14px;
+            color: var(--color-muted);
+            font-weight: 500;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .copyright {
+                text-align: left;
+            }
+        }
+
+        .footer-social {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .footer-social a {
+            font-size: 14px;
+            color: var(--color-foreground);
+            font-weight: 500;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header-nav">
+        <button class="hamburger-btn" id="hamburger" aria-label="Toggle Navigation">
+            <div class="hamburger-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </button>
+
+        <nav class="desktop-nav">
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#resume">Resume</a></li>
+                
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Mobile Navigation Panel -->
+    <div class="mobile-nav" id="mobileNav">
+        <nav>
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#resume">Resume</a></li>
+               
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main id="home">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <div class="profile-column">
+                        <div class="profile-image">
+                            <img src="https://scontent.frdp6-1.fna.fbcdn.net/v/t39.30808-6/481120923_628376863251571_1981611288608685807_n.jpg?stp=cp6_dst-jpg_s960x960_tt6&_nc_cat=102&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=x5JcUsRHsy0Q7kNvwEfi0-R&_nc_oc=AdmMpcjZwYHhvsXGDzjakrw1OXubgKXGWWiWvLoYYYDkZUnixa2lo-m9j_qYSK0tRXhi-GhzSnzmwAEike37ppl3&_nc_zt=23&_nc_ht=scontent.frdp6-1.fna&_nc_gid=oRqkdLHpyLYVrZpmBTUIrg&oh=00_AfhXMYTdNmbQwEhyqsfCsvas-nZuW7rE9nKgF_6qH38rJw&oe=6931FD73" alt="Kuntal Kar">
+                        </div>
+                        <ul class="social-links">
+                            <li><a href="https://github.com/kuntalkar45" target="_blank" rel="noopener noreferrer">Github.</a></li>
+                            <li><a href="https://www.linkedin.com/in/kuntal-kar-96239a330?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer">Linkedin.</a></li>
+                            <li><a href="https://x.com/kuntalkar00?t=z1yatAcJP_lNJ4_9QZQOUA&s=09" target="_blank" rel="noopener noreferrer">X.</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="intro-column">
+                        <h5 class="greeting">Hello Everyone 👋</h5>
+                        <h1 class="hero-title">
+                            I'm Kuntal Kar<br>I am a<span id="typewriter"></span><span class="typing-cursor"></span>
+                        </h1>
+                        <hr class="divider">
+                        <ul class="profile-info">
+                            <li>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                <span>24.11.2005</span>
+                            </li>
+                            <li>
+                                <a href="mailto:kuntalkar45@gmail.com">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                    <span>kuntalkar45@gmail.com</span>
+                                </a>
+                            </li>
+                            <li>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>Kolkata, India</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                
+            </section>
+
+            <!-- Technical Skills Section -->
+            <section class="skills-section">
+                <div class="section-title">
+                    <h5>Technical Skills</h5>
+                    <div class="section-title-underline"></div>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/007619c7-9735-4368-9f54-26627a7b860a-sakil-me/assets/icons/python-logo-1.png" alt="Python">
+                        </div>
+                        <h5 class="skill-name">Python</h5>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/007619c7-9735-4368-9f54-26627a7b860a-sakil-me/assets/icons/JavaScript-logo-2.png" alt="JavaScript">
+                        </div>
+                        <h5 class="skill-name">JavaScript</h5>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/007619c7-9735-4368-9f54-26627a7b860a-sakil-me/assets/images/html-logo-2.webp" alt="HTML5 & CSS3">
+                        </div>
+                        <h5 class="skill-name">HTML5 & CSS3</h5>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <img src="data:image/png;base64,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" alt="C">
+                        </div>
+                        <h5 class="skill-name">C</h5>
+                   
+                            
+                        
+                   
+            </section>
+
+           
+                                
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </section>
+
+            
+            
+                <div class="section-title">
+                    
+                    <div class="section-title-underline"></div>
+                </div>
+
+                <div class="logo-carousel">
+                    <div class="logo-track" id="logoTrack">
+                        <!-- Logos will be duplicated via JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">
+                    <p>Copyright 2025 - All right reserved</p>
+                </div>
+                <ul class="footer-social">
+                    <li><a href="https://www.linkedin.com/in/kuntal-kar-96239a330?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer">Linkedin</a></li>
+                    <li><a href="https://x.com/kuntalkar00?t=z1yatAcJP_lNJ4_9QZQOUA&s=09" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+                    <li><a href="https://github.com/kuntalkar45" target="_blank" rel="noopener noreferrer">Github</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            
+            if (mobileNav.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close mobile nav when clicking on a link
+        const mobileNavLinks = mobileNav.querySelectorAll('a');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Typing Animation
+        const typewriter = document.getElementById('typewriter');
+        const toRotate = [" Developer.", " Designer.", " Problem solver."];
+        let loopNum = 0;
+        let isDeleting = false;
+        let text = '';
+        let delta = 150;
+        const period = 2000;
+
+        function tick() {
+            const i = loopNum % toRotate.length;
+            const fullText = toRotate[i];
+            
+            if (isDeleting) {
+                text = fullText.substring(0, text.length - 1);
+                delta = delta / 2;
+            } else {
+                text = fullText.substring(0, text.length + 1);
+            }
+            
+            typewriter.textContent = text;
+            
+            if (!isDeleting && text === fullText) {
+                isDeleting = true;
+                delta = period;
+            } else if (isDeleting && text === '') {
+                isDeleting = false;
+                loopNum++;
+                delta = 300;
+            }
+            
+            setTimeout(tick, delta);
+        }
+
+        tick();
+
+        // Swiper Carousel
+        new Swiper('.swiper', {
+            modules: [Swiper.Pagination],
+            spaceBetween: 30,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                320: {
+                    slidesPerView: 1,
+                },
+            },
+        });
+
+        // Experience Logo Carousel
+        const logos = [
+            {
+                src: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/007619c7-9735-4368-9f54-26627a7b860a-sakil-me/assets/svgs/freelance-logo-4.svg",
+                alt: "Freelance"
+            },
+            {
+                src: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/007619c7-9735-4368-9f54-26627a7b860a-sakil-me/assets/svgs/aviyaak-logo-5.svg",
+                alt: "Aviyaak"
+            }
+        ];
+
+        const logoTrack = document.getElementById('logoTrack');
+        const repeatedLogos = Array(10).fill(logos).flat();
+
+        repeatedLogos.forEach(logo => {
+            const logoItem = document.createElement('div');
+            logoItem.className = 'logo-item';
+            logoItem.innerHTML = `<img src="${logo.src}" alt="${logo.alt}">`;
+            logoTrack.appendChild(logoItem);
+        });
+    </script>
+</body>
+</html>
